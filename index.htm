@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영어 배경지식 300 · Day 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Noto+Serif+KR:wght@400;600&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #232834;
+    --accent: #4af0c4;
+    --accent2: #f0c44a;
+    --accent3: #e05aff;
+    --text: #e8eaf0;
+    --text-sub: #7a8299;
+    --low: #4af0c4;
+    --mid: #4aa8f0;
+    --high: #e05aff;
+    --low-bg: rgba(74,240,196,.08);
+    --mid-bg: rgba(74,168,240,.08);
+    --high-bg: rgba(224,90,255,.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── ANIMATED BG ── */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(74,240,196,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,240,196,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .bg-glow {
+    position: fixed; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(74,240,196,.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .bg-glow2 {
+    position: fixed; bottom: -200px; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(224,90,255,.05) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 760px; margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex; align-items: flex-start;
+    gap: 14px; margin-bottom: 28px;
+    animation: fadeDown .5s ease both;
+  }
+  .day-badge {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .12em;
+    padding: 4px 8px 3px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .header-titles { flex: 1; }
+  .series-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--text-sub);
+    letter-spacing: .15em; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .topic-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(90deg, #e8eaf0 0%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .topic-kr {
+    font-size: 13px; color: var(--text-sub);
+    margin-top: 4px; font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+  }
+  .header-mascots {
+    display: flex; align-items: center; gap: 6px;
+    flex-shrink: 0; margin-top: 2px;
+    font-size: 22px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    height: 3px; background: var(--border);
+    border-radius: 99px; margin-bottom: 24px;
+    animation: fadeIn .6s ease both;
+  }
+  .progress-bar-fill {
+    height: 100%; width: 0%; /* JS에서 애니메이션 */
+    min-width: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .progress-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--text-sub);
+    text-align: right; margin-top: 5px; margin-bottom: 20px;
+  }
+
+  /* ── LEVEL SELECTOR ── */
+  .level-selector {
+    display: flex; gap: 8px; margin-bottom: 20px;
+    animation: fadeIn .5s .1s ease both;
+  }
+  .level-btn {
+    flex: 1; padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700; font-size: 14px;
+    color: var(--text-sub);
+    transition: all .2s;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+  }
+  .level-btn .lv-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .level-btn:hover { border-color: var(--accent); color: var(--text); }
+  .level-btn.active-low  { border-color: var(--low);  color: var(--low);  background: var(--low-bg); }
+  .level-btn.active-mid  { border-color: var(--mid);  color: var(--mid);  background: var(--mid-bg); }
+  .level-btn.active-high { border-color: var(--high); color: var(--high); background: var(--high-bg); }
+
+  /* ── PANEL ── */
+  .panel { display: none; animation: fadeIn .3s ease both; }
+  .panel.active { display: block; }
+
+  /* ── PASSAGE CARD ── */
+  .passage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .passage-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .low  .passage-card::before { background: linear-gradient(90deg, var(--low), transparent); }
+  .mid  .passage-card::before { background: linear-gradient(90deg, var(--mid), transparent); }
+  .high .passage-card::before { background: linear-gradient(90deg, var(--high), transparent); }
+
+  .passage-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 16px;
+  }
+  .level-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .low  .level-tag { background: var(--low-bg);  color: var(--low);  border: 1px solid var(--low); }
+  .mid  .level-tag { background: var(--mid-bg);  color: var(--mid);  border: 1px solid var(--mid); }
+  .high .level-tag { background: var(--high-bg); color: var(--high); border: 1px solid var(--high); }
+
+  .tts-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    padding: 6px 12px; border-radius: 8px;
+    cursor: pointer; font-size: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all .2s;
+  }
+  .tts-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .tts-btn.playing { border-color: var(--accent2); color: var(--accent2); animation: pulse 1.2s infinite; }
+  .tts-btn .play-icon { font-size: 14px; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+
+  .passage-text {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px; line-height: 1.95;
+    color: var(--text);
+  }
+  .passage-text .hl {
+    border-bottom: 1.5px dashed;
+    cursor: pointer;
+    transition: color .15s;
+  }
+  .low  .passage-text .hl { border-color: var(--low);  }
+  .mid  .passage-text .hl { border-color: var(--mid);  }
+  .high .passage-text .hl { border-color: var(--high); }
+  .passage-text .hl:hover { color: var(--accent2); }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--text-sub);
+    margin: 22px 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  /* ── VOCAB GRID ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 4px;
+  }
+  @media (max-width: 480px) { .vocab-grid { grid-template-columns: 1fr; } }
+
+  .vocab-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .vocab-card:hover { border-color: var(--accent); }
+  .vocab-card .word-en {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px; font-weight: 700;
+    color: var(--text); margin-bottom: 2px;
+  }
+  .vocab-card .word-type {
+    font-size: 10px; color: var(--text-sub);
+    font-style: italic; margin-bottom: 6px;
+  }
+  .vocab-card .word-kr {
+    font-size: 12px; color: var(--accent);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+  }
+  .vocab-card .word-def {
+    font-size: 11px; color: var(--text-sub);
+    margin-top: 6px; line-height: 1.5;
+    display: none;
+  }
+  .vocab-card.open .word-def { display: block; }
+  .vocab-card .word-ex {
+    font-size: 11px; color: var(--text-sub);
+    margin-top: 4px; font-style: italic;
+    display: none; font-family: 'Noto Serif KR', serif;
+  }
+  .vocab-card.open .word-ex { display: block; }
+
+  .vocab-card .tts-mini {
+    position: absolute; top: 10px; right: 10px;
+    background: none; border: none;
+    color: var(--text-sub); cursor: pointer;
+    font-size: 14px; padding: 2px;
+    transition: color .15s;
+    z-index: 5;
+  }
+  .vocab-card .tts-mini:hover { color: var(--accent2); }
+
+  /* ── PHRASE CARDS ── */
+  .phrase-list { display: flex; flex-direction: column; gap: 8px; }
+  .phrase-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .phrase-en {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px; color: var(--accent2);
+    margin-bottom: 5px; line-height: 1.5;
+  }
+  .phrase-kr {
+    font-size: 12px; color: var(--text);
+    margin-bottom: 6px;
+  }
+  .phrase-ex {
+    font-size: 11px; color: var(--text-sub);
+    font-style: italic; font-family: 'Noto Serif KR', serif;
+    line-height: 1.5; border-left: 2px solid var(--border);
+    padding-left: 10px; margin-top: 6px;
+  }
+
+  /* ── COMPREHENSION ── */
+  .q-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px; margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 13px; color: var(--text);
+    margin-bottom: 12px; line-height: 1.6;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 6px; }
+  .q-opt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 12px; color: var(--text-sub);
+    cursor: pointer; transition: all .2s;
+    text-align: left; font-family: 'Noto Sans KR', sans-serif;
+  }
+  .q-opt:hover { border-color: var(--accent); color: var(--text); }
+  .q-opt.correct { border-color: var(--low); color: var(--low); background: var(--low-bg); }
+  .q-opt.wrong   { border-color: #f05a5a; color: #f05a5a; background: rgba(240,90,90,.08); }
+  .q-opt:disabled { cursor: default; }
+
+  .q-feedback {
+    font-size: 11px; margin-top: 10px;
+    line-height: 1.6; display: none; padding: 10px 12px;
+    background: var(--surface); border-radius: 7px;
+    border-left: 3px solid var(--accent);
+    color: var(--text-sub);
+  }
+  .q-feedback.show { display: block; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 36px; text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--text-sub);
+    opacity: .4;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<div class="wrapper">
+
+  <div class="header">
+    <div class="day-badge">DAY 01</div>
+    <div class="header-titles">
+      <div class="series-label">영어 배경지식 시리즈 300</div>
+      <div class="topic-en">The Science of Sleep</div>
+      <div class="topic-kr">수면의 과학</div>
+    </div>
+    <div class="header-mascots">🧠🐰</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="pbar"></div>
+  </div>
+  <div class="progress-label">1 / 300 완료</div>
+
+  <div class="level-selector">
+    <button class="level-btn active-low" id="btn-low" onclick="setLevel('low',this)">
+      <span style="font-size:18px">🌱</span>
+      <span style="font-size:18px; font-weight:800;">하</span>
+      <span class="lv-label">Basic</span>
+    </button>
+    <button class="level-btn" id="btn-mid" onclick="setLevel('mid',this)">
+      <span style="font-size:18px">📘</span>
+      <span style="font-size:18px; font-weight:800;">중</span>
+      <span class="lv-label">Intermediate</span>
+    </button>
+    <button class="level-btn" id="btn-high" onclick="setLevel('high',this)">
+      <span style="font-size:18px">🔥</span>
+      <span style="font-size:18px; font-weight:800;">상</span>
+      <span class="lv-label">Advanced</span>
+    </button>
+  </div>
+
+  <div class="panel low active" id="panel-low">
+    <div class="passage-card">
+      <div class="passage-header">
+        <span class="level-tag">하 · BASIC</span>
+        <button class="tts-btn" id="tts-low" onclick="speak('low')">
+          <span class="play-icon">▶</span> 듣기
+        </button>
+      </div>
+      <div class="passage-text" id="text-low">
+        Sleep is <span class="hl">essential</span> for our health. When we sleep, our brain <span class="hl">sorts</span> and <span class="hl">stores</span> the information we learned during the day. Most teenagers need about 8 to 10 hours of sleep each night. Without enough sleep, it is hard to <span class="hl">focus</span> and remember things. Sleep also helps our body <span class="hl">grow</span> and <span class="hl">repair</span> itself. In fact, a special hormone that helps the body grow is released mainly during sleep. So getting a good night's sleep is one of the best things you can do for your mind and body.
+      </div>
+    </div>
+
+    <div class="section-title">📖 핵심 단어</div>
+    <div class="vocab-grid">
+      <div class="vocab-card" onclick="toggleVocab(this)">
+        <button class="tts-mini" onclick="event.stopPropagation();speakWord('essential')">🔊</button>
+        <div class="word-en">essential</div>
+        <div class="word-type">adjective</div>
+        <div class="word-kr">필수적인, 꼭 필요한</div>
+        <div class="word-def">absolutely necessary; extremely important</div>
+        <div class="word-ex">"Water is essential for life." — 물은 생명에 필수적이다.</div>
+      </div>
+      <div class="vocab-card" onclick="toggleVocab(this)">
+        <button class="tts-mini" onclick="event.stopPropagation();speakWord('focus')">🔊</button>
+        <div class="word-en">focus</div>
+        <div class="word-type">verb / noun</div>
+        <div class="word-kr">집중하다 / 집중</div>
+        <div class="word-def">to direct attention or effort toward something</div>
+        <div class="word-ex">"I can't focus when I'm tired." — 피곤할 때는 집중이 안 된다.</div>
+      </div>
+    </div>
+
+    <div class="section-title">✅ 이해 확인</div>
+    <div class="q-card">
+      <div class="q-text">Why is sleep important according to the passage?</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="answer(this,'wrong','다시 생각해봐요. 수면 중 음식 소화에 관한 내용은 없어요.')">It helps the body digest food faster.</button>
+        <button class="q-opt" onclick="answer(this,'correct','정답! 수면 중 뇌는 낮에 배운 정보를 분류·저장하고, 몸은 성장 호르몬을 분비해 스스로 회복해요.')">It helps the brain store information and the body repair itself.</button>
+      </div>
+      <div class="q-feedback" id="fb-low"></div>
+    </div>
+  </div>
+
+  <div class="panel mid" id="panel-mid">
+    <div class="passage-card">
+      <div class="passage-header">
+        <span class="level-tag">중 · INTERMEDIATE</span>
+        <button class="tts-btn" id="tts-mid" onclick="speak('mid')">
+          <span class="play-icon">▶</span> 듣기
+        </button>
+      </div>
+      <div class="passage-text" id="text-mid">
+        Sleep plays a <span class="hl">crucial</span> role in both physical and mental health. During sleep, the brain <span class="hl">consolidates</span> memories, moving information from short-term to long-term storage. Teenagers require approximately 8 to 10 hours of sleep per night, yet many get far less due to academic pressure and screen time. <span class="hl">Sleep deprivation</span> can lead to difficulty concentrating, mood swings, and a <span class="hl">weakened immune system</span>.
+      </div>
+    </div>
+
+    <div class="section-title">✅ 이해 확인</div>
+    <div class="q-card">
+      <div class="q-text">What happens when teenagers do not get enough sleep?</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="answer(this,'wrong','수면이 부족하면 오히려 학업 효율이 떨어진다고 전문가들은 경고합니다.')">Their academic performance always improves.</button>
+        <button class="q-opt" onclick="answer(this,'correct','정답! 집중력 저하, 기분 조절의 어려움, 면역력 약화가 발생할 수 있습니다.')">They may experience poor concentration and mood swings.</button>
+      </div>
+      <div class="q-feedback" id="fb-mid"></div>
+    </div>
+  </div>
+
+  <div class="panel high" id="panel-high">
+    <div class="passage-card">
+      <div class="passage-header">
+        <span class="level-tag">상 · ADVANCED</span>
+        <button class="tts-btn" id="tts-high" onclick="speak('high')">
+          <span class="play-icon">▶</span> 듣기
+        </button>
+      </div>
+      <div class="passage-text" id="text-high">
+        Sleep is a complex biological process <span class="hl">indispensable</span> for <span class="hl">cognitive</span> function and physical restoration. Neuroscientists have found that the <span class="hl">glymphatic system</span> — the brain's waste-clearance mechanism — is predominantly active during sleep, flushing out <span class="hl">neurotoxic</span> waste products such as beta-amyloid.
+      </div>
+    </div>
+
+    <div class="section-title">✅ 이해 확인</div>
+    <div class="q-card">
+      <div class="q-text">What is the significance of the glymphatic system?</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="answer(this,'correct','정답! 수면 중 뇌에 쌓인 노폐물을 청소하는 시스템으로 건강한 뇌 상태를 유지해줍니다.')">It clears neurotoxic waste like beta-amyloid during sleep.</button>
+        <button class="q-opt" onclick="answer(this,'wrong','REM 수면은 기억 저장과 관련이 깊고, 글림프 시스템은 노폐물 청소 담당입니다.')">It transfers memories to the neocortex during REM sleep.</button>
+      </div>
+      <div class="q-feedback" id="fb-high"></div>
+    </div>
+  </div>
+
+  <div class="footer">🧠 영어 배경지식 시리즈 300 · Day 1 of 300 · Phillips Leaders Academy</div>
+</div>
+
+<script>
+  // ── 상태 관리 ──
+  let isSpeaking = false;
+  let activeTtsBtn = null;
+  let voices = [];
+
+  // ── 음성 로딩 (브라우저별 대응) ──
+  function loadVoices() {
+    voices = window.speechSynthesis.getVoices();
+  }
+  loadVoices();
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  // ── 레벨 전환 ──
+  function setLevel(level, btn) {
+    stopSpeak();
+    
+    // 패널 전환
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + level).classList.add('active');
+
+    // 버튼 스타일 업데이트
+    document.querySelectorAll('.level-btn').forEach(b => {
+      b.classList.remove('active-low', 'active-mid', 'active-high');
+    });
+    btn.classList.add('active-' + level);
+  }
+
+  // ── TTS 재생 ──
+  function speak(level) {
+    if (!window.speechSynthesis) return;
+
+    const btn = document.getElementById('tts-' + level);
+    const text = document.getElementById('text-' + level).innerText;
+
+    if (isSpeaking && activeTtsBtn === btn) {
+      stopSpeak();
+      return;
+    }
+
+    stopSpeak();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    
+    // 난이도별 속도
+    const rates = { low: 0.85, mid: 0.9, high: 1.0 };
+    utterance.rate = rates[level] || 0.9;
+
+    // Google 음성 선호
+    const voice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google'));
+    if (voice) utterance.voice = voice;
+
+    utterance.onstart = () => {
+      isSpeaking = true;
+      activeTtsBtn = btn;
+      btn.classList.add('playing');
+      btn.innerHTML = '<span class="play-icon">⏹</span> 정지';
+    };
+
+    utterance.onend = () => resetTtsUI();
+    utterance.onerror = () => resetTtsUI();
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function stopSpeak() {
+    window.speechSynthesis.cancel();
+    resetTtsUI();
+  }
+
+  function resetTtsUI() {
+    isSpeaking = false;
+    if (activeTtsBtn) {
+      activeTtsBtn.classList.remove('playing');
+      activeTtsBtn.innerHTML = '<span class="play-icon">▶</span> 듣기';
+      activeTtsBtn = null;
+    }
+  }
+
+  function speakWord(word) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-US';
+    u.rate = 0.8;
+    window.speechSynthesis.speak(u);
+  }
+
+  // ── 단어 카드 토글 ──
+  function toggleVocab(card) {
+    card.classList.toggle('open');
+  }
+
+  // ── 퀴즈 정답 체크 ──
+  function answer(btn, type, msg) {
+    const qCard = btn.closest('.q-card');
+    const opts = qCard.querySelectorAll('.q-opt');
+    const panel = btn.closest('.panel');
+    const level = panel.id.replace('panel-', '');
+    const fb = document.getElementById('fb-' + level);
+
+    // 이미 맞춘 경우 클릭 금지
+    if (qCard.getAttribute('data-solved') === 'true') return;
+
+    // 시각적 피드백
+    opts.forEach(o => o.classList.remove('wrong', 'correct'));
+    btn.classList.add(type);
+
+    fb.innerHTML = (type === 'correct' ? '<strong>✅ 정답!</strong> ' : '<strong>❌ 오답</strong> ') + msg;
+    fb.classList.add('show');
+
+    if (type === 'correct') {
+      qCard.setAttribute('data-solved', 'true');
+      opts.forEach(o => o.disabled = true);
+    }
+  }
+
+  // ── 초기화 (프로그레스바 애니메이션) ──
+  window.onload = () => {
+    setTimeout(() => {
+      document.getElementById('pbar').style.width = '1%'; 
+    }, 400);
+  };
+</script>
+</body>
+</html>
